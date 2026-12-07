@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LingoMandiri — Inggris, Arab & Jepang Gratis Offline-First</title>
+  <meta name="description" content="Aplikasi belajar mandiri bahasa Inggris, Arab, dan Jepang gratis dengan SM-2 Spaced Repetition, 5 tipe latihan, aksara & kanji, bacaan, audio, dan simulasi ujian bertimer." />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="LingoMandiri" class="brand-logo" />
+        <div>
+          <div class="brand-title">LingoMandiri</div>
+          <div class="brand-sub">Gratis · Offline · Terstruktur</div>
+        </div>
+      </div>
+
+      <div class="lang-switcher-label">Bahasa Aktif</div>
+      <div id="sidebar-lang-switcher" class="lang-pills"></div>
+
+      <nav class="side-nav" id="side-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-install-pwa" class="btn btn-outline btn-sm hidden" type="button">
+          📲 Install App (HP/PC)
+        </button>
+        <div class="offline-pill" id="network-status">● Mode Offline Siap</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <img src="./icons/icon.svg" alt="Logo" class="topbar-logo mobile-only" />
+          <div id="topbar-lang-switcher" class="lang-pills mobile-only"></div>
+          <h1 id="page-title" class="page-title desktop-only">Beranda</h1>
+        </div>
+        <div class="topbar-right">
+          <button id="btn-sync-quick" class="icon-btn" title="Sinkronisasi / Backup" type="button">🔄</button>
+          <button id="btn-theme-toggle" class="icon-btn" title="Ganti Tema Terang/Gelap" type="button">🌙</button>
+          <button id="btn-settings-quick" class="icon-btn mobile-only" title="Pengaturan" type="button">⚙️</button>
+        </div>
+      </header>
+
+      <main id="app-content" class="app-content" tabindex="-1">
+        <div class="loading-box">Memuat kurikulum & basis data lokal...</div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi Mobile"></nav>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Detail</h3>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
